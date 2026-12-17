@@ -140,6 +140,18 @@ button { cursor: pointer; }
   color: #52635e;
   font-size: 19px;
 }
+.connection-button {
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid #cfe0d8;
+  border-radius: 12px;
+  background: #f5faf7;
+  color: var(--green-900);
+  font-size: 12px;
+  font-weight: 700;
+}
+.connection-button.connected { background: var(--green-900); color: white; border-color: var(--green-900); }
+.matrix-only { display: none; }
 .icon-button.primary { border: 0; background: var(--green-900); color: white; font-size: 22px; }
 
 .search-box {
@@ -240,6 +252,9 @@ button { cursor: pointer; }
   padding: 18px;
   box-shadow: 0 8px 24px rgba(31, 71, 60, 0.04);
 }
+button.feature-card { width: 100%; color: var(--ink); font: inherit; text-align: right; cursor: pointer; }
+.matrix-room-card:hover { border-color: #bed4ca; transform: translateY(-1px); }
+.empty-state { margin: 20px 8px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .feature-card h3 { margin: 8px 0 5px; font-size: 15px; }
 .feature-card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 12px; }
 .feature-card .card-icon {
@@ -351,6 +366,30 @@ button { cursor: pointer; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.app-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(13, 51, 43, 0.2);
+}
+.app-dialog::backdrop { background: rgba(13, 35, 29, 0.42); backdrop-filter: blur(3px); }
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dialog-heading h2 { margin: 0; font-size: 20px; }
+.dialog-description { margin: 14px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.dialog-close { width: 34px; height: 34px; border: 0; border-radius: 10px; background: #f2f6f4; color: var(--muted); font-size: 22px; }
+.field-label { display: block; margin: 13px 0 6px; color: #53645e; font-size: 12px; font-weight: 700; }
+.dialog-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; outline: 0; direction: ltr; text-align: left; }
+.dialog-input:focus { border-color: #9ab9ac; }
+.dialog-error { min-height: 18px; margin: 8px 0; color: #b54141; font-size: 12px; }
+.dialog-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 16px; }
+.secondary-button, .submit-button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 10px; font-weight: 700; }
+.secondary-button { background: #f1f5f3; color: #64736e; }
+.submit-button { background: var(--green-900); color: white; }
+.submit-button:disabled { opacity: 0.65; cursor: wait; }
+
 @media (max-width: 980px) {
   .app-shell { grid-template-columns: 74px 1fr; }
   .sidebar { align-items: center; padding: 20px 10px 14px; }
@@ -382,4 +421,5 @@ button { cursor: pointer; }
   .composer { padding: 9px 10px 10px; }
   .conversation-actions { margin-right: auto; }
   .emoji-button { display: none; }
+  .connection-button { height: 36px; padding: 0 9px; font-size: 11px; }
 }

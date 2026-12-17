@@ -52,6 +52,7 @@
               <h1>المحادثات</h1>
             </div>
             <div class="top-actions">
+              <button class="connection-button" id="connectButton">اتصل بخادم</button>
               <button class="icon-button" id="searchButton" aria-label="بحث">⌕</button>
               <button class="icon-button primary" id="newChatButton" aria-label="محادثة جديدة">＋</button>
             </div>
@@ -75,7 +76,7 @@
               <div><strong id="conversationTitle">مجموعة القدس</strong><small id="conversationStatus">١٤ عضوًا · نشط الآن</small></div>
             </div>
             <div class="conversation-actions">
-              <button class="icon-button" aria-label="مكالمة فيديو">▣</button>
+              <button class="icon-button matrix-only" id="inviteButton" aria-label="دعوة عضو" title="دعوة عضو">♙</button>
               <button class="icon-button" aria-label="المزيد">•••</button>
             </div>
           </header>
@@ -115,7 +116,60 @@
         </section>
       </main>
     </div>
+    <dialog class="app-dialog" id="loginDialog">
+      <form id="loginForm">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">حسابك المجتمعي</p><h2>الاتصال بخادم Matrix</h2></div>
+          <button class="dialog-close" type="button" data-close="loginDialog" aria-label="إغلاق">×</button>
+        </div>
+        <p class="dialog-description">اتصل بخادم مجتمعك المستضاف ذاتيًا للدخول إلى مجموعاتك ومحادثاتك.</p>
+        <label class="field-label" for="homeserverInput">عنوان الخادم</label>
+        <input class="dialog-input" id="homeserverInput" name="homeserver" type="url" placeholder="https://matrix.example.org" required />
+        <label class="field-label" for="usernameInput">اسم المستخدم</label>
+        <input class="dialog-input" id="usernameInput" name="username" autocomplete="username" required />
+        <label class="field-label" for="passwordInput">كلمة المرور</label>
+        <input class="dialog-input" id="passwordInput" name="password" type="password" autocomplete="current-password" required />
+        <p class="dialog-error" id="loginError" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" data-close="loginDialog">إلغاء</button>
+          <button type="submit" class="submit-button" id="loginSubmit">اتصال</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="roomDialog">
+      <form id="roomForm">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">مساحة آمنة للمجتمع</p><h2>إنشاء مجموعة</h2></div>
+          <button class="dialog-close" type="button" data-close="roomDialog" aria-label="إغلاق">×</button>
+        </div>
+        <p class="dialog-description">أنشئ غرفة خاصة لأعضاء خادمك. يمكنك دعوة الأعضاء من عميل Matrix.</p>
+        <label class="field-label" for="roomNameInput">اسم المجموعة</label>
+        <input class="dialog-input" id="roomNameInput" name="roomName" maxlength="80" required />
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" data-close="roomDialog">إلغاء</button>
+          <button type="submit" class="submit-button">إنشاء المجموعة</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="app-dialog" id="inviteDialog">
+      <form id="inviteForm">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">مجتمعك على Matrix</p><h2>دعوة عضو للمجموعة</h2></div>
+          <button class="dialog-close" type="button" data-close="inviteDialog" aria-label="إغلاق">×</button>
+        </div>
+        <p class="dialog-description">أدخل معرّف Matrix للعضو الذي تريد دعوته، مثل @user:matrix.example.org.</p>
+        <label class="field-label" for="inviteUserInput">معرّف Matrix</label>
+        <input class="dialog-input" id="inviteUserInput" name="userId" autocomplete="off" placeholder="@user:server.org" required />
+        <p class="dialog-error" id="inviteError" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" data-close="inviteDialog">إلغاء</button>
+          <button type="submit" class="submit-button">إرسال الدعوة</button>
+        </div>
+      </form>
+    </dialog>
     <div class="toast" id="toast" role="status"></div>
     <script src="app.js"></script>
+    <script src="matrix.js"></script>
   </body>
 </html>

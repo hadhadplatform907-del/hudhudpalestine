@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">هدهد فلسطين وقبة الصخرة</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#542e13"/>
+      <stop offset="1" stop-color="#171b17"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff5c9"/>
+      <stop offset=".48" stop-color="#f8c861"/>
+      <stop offset="1" stop-color="#d47a25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bird" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe17b"/>
+      <stop offset=".56" stop-color="#dc862c"/>
+      <stop offset="1" stop-color="#914419"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="128" height="128" fill="url(#background)"/>
+    <circle cx="78" cy="50" r="52" fill="url(#sun)"/>
+    <path d="M75 48 82 34l7 14a18 18 0 0 1 11 15v4H64v-4a18 18 0 0 1 11-15Z" fill="#edb943"/>
+    <path d="M60 66h49v7H60zM64 74h42v22H64z" fill="#d39a43"/>
+    <path d="M68 79h5v13h-5zm13 0h5v13h-5zm13 0h5v13h-5z" fill="#74451f"/>
+    <path d="m0 7 28 14-28 15z" fill="#151a18"/>
+    <path d="m0 21 22 11L0 43z" fill="#f2f0db"/>
+    <path d="m0 35 25 12L0 60z" fill="#16835c"/>
+    <path d="M0 7v17l15-9z" fill="#c9352d"/>
+    <path d="m29 54 22-18-6 22 13-14-4 22 12-10-7 19-25 16-17-12Z" fill="#27231b"/>
+    <path d="m34 58 22-10-8 16 15-8-10 18 15-8-11 17-22 8-12-11z" fill="#d58a31"/>
+    <path d="m42 58 13-6-8 10 14-3-13 9 14-2-14 8-15-1z" fill="#f7d27a"/>
+    <path d="M39 54c5-18 17-27 34-24 13 2 20 11 20 23 0 11-8 19-20 21-19 3-31-5-34-20Z" fill="url(#bird)"/>
+    <path d="m88 45 37 10-37 3z" fill="#302b24"/>
+    <path d="M55 32c3-10 5-18 11-23 1 9 0 16-4 23zm8 1c6-11 10-17 17-20-2 9-6 16-12 22zm10 1c9-8 15-12 22-12-5 8-11 13-19 16z" fill="#d77e2c"/>
+    <circle cx="82" cy="42" r="5" fill="#1d211e"/>
+    <circle cx="83.5" cy="40.5" r="1.5" fill="#fff3c9"/>
+    <path d="M48 124 59 81h4l8 43" fill="none" stroke="#48301c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 123h-8m19 0h8" stroke="#e0a13c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 105c29-16 60-13 91 2 13 6 25 5 37 0v21H0z" fill="#111a17" opacity=".58"/>
+  </g>
+</svg>

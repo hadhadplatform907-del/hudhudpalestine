@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123f35" />
+    <title>هدهد فلسطين</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23123f35'/%3E%3Ctext x='32' y='43' font-size='38' text-anchor='middle' fill='white'%3Eه%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="القائمة الرئيسية">
+        <a class="brand" href="#" aria-label="هدهد فلسطين">
+          <span class="brand-mark"><span>ه</span></span>
+          <span class="brand-name">هدهد <small>فلسطين</small></span>
+        </a>
+
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="chats">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>المحادثات</span>
+          </button>
+          <button class="nav-item" data-view="groups">
+            <span class="nav-icon" aria-hidden="true">♙</span>
+            <span>المجموعات</span>
+          </button>
+          <button class="nav-item" data-view="quran">
+            <span class="nav-icon quran-icon" aria-hidden="true">۞</span>
+            <span>القرآن الكريم</span>
+          </button>
+          <button class="nav-item" data-view="adhkar">
+            <span class="nav-icon" aria-hidden="true">☾</span>
+            <span>الأذكار</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="profile">
+            <span class="avatar avatar-user">م</span>
+            <span class="profile-text"><strong>محمد أحمد</strong><small>متصل الآن</small></span>
+            <span class="profile-more">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="chat-column" id="chatColumn">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">مرحبًا بعودتك</p>
+              <h1>المحادثات</h1>
+            </div>
+            <div class="top-actions">
+              <button class="icon-button" id="searchButton" aria-label="بحث">⌕</button>
+              <button class="icon-button primary" id="newChatButton" aria-label="محادثة جديدة">＋</button>
+            </div>
+          </header>
+
+          <label class="search-box" id="searchBox">
+            <span>⌕</span>
+            <input id="chatSearch" type="search" placeholder="ابحث في المحادثات..." autocomplete="off" />
+          </label>
+
+          <div class="chat-list" id="chatList"></div>
+        </section>
+
+        <section class="feature-view" id="featureView" aria-live="polite"></section>
+
+        <section class="conversation" id="conversation">
+          <header class="conversation-header">
+            <button class="back-button" id="backButton" aria-label="رجوع">→</button>
+            <div class="conversation-person">
+              <span class="avatar avatar-palestine">ف</span>
+              <div><strong id="conversationTitle">مجموعة القدس</strong><small id="conversationStatus">١٤ عضوًا · نشط الآن</small></div>
+            </div>
+            <div class="conversation-actions">
+              <button class="icon-button" aria-label="مكالمة فيديو">▣</button>
+              <button class="icon-button" aria-label="المزيد">•••</button>
+            </div>
+          </header>
+
+          <div class="messages" id="messages">
+            <div class="date-divider"><span>اليوم</span></div>
+            <div class="message incoming">
+              <span class="avatar avatar-small green">س</span>
+              <div>
+                <small>سارة خالد</small>
+                <p>السلام عليكم، كيف حالكم يا أصدقاء؟</p>
+                <time>٩:٤٥ ص</time>
+              </div>
+            </div>
+            <div class="message outgoing">
+              <div>
+                <p>وعليكم السلام ورحمة الله، بخير والحمد لله 🤍</p>
+                <time>٩:٤٧ ص <span>✓✓</span></time>
+              </div>
+            </div>
+            <div class="message incoming">
+              <span class="avatar avatar-small gold">ع</span>
+              <div>
+                <small>عبد الرحمن</small>
+                <p>جزاكم الله خيرًا، لا تنسوا دعاءكم لأهلنا في غزة والقدس.</p>
+                <time>٩:٥١ ص</time>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="messageForm">
+            <button type="button" class="attach-button" aria-label="إرفاق">＋</button>
+            <input id="messageInput" type="text" placeholder="اكتب رسالة..." autocomplete="off" />
+            <button type="button" class="emoji-button" aria-label="رموز تعبيرية">☺</button>
+            <button type="submit" class="send-button" aria-label="إرسال">↗</button>
+          </form>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
